@@ -7,7 +7,11 @@
 # Notes:
 # - otadata size should be 0x2000
 # - app partitions should be aligned at 0x10000 (64k block)
-
+# - "vfs" (the FAT data partition) is 6MiB instead of the original 7MiB,
+#   making room for a 1MiB "scummvm" app partition. The badge's storage
+#   partition normally has ~1MiB of unused headroom, so this should not
+#   eat into actual game/app data -- but back up storage before flashing.
+#
 # label, type, subtype, offset, size
 # ----------------------------------
 otadata,	data,	ota,	0x9000,	0x2000,
@@ -16,4 +20,5 @@ ota_0,	app,	ota_0,	0x10000,	0x380000,
 ota_1,	app,	ota_1,	0x390000,	0x380000,
 retro-core,	app,	ota_2,	0x710000,	0xF0000,
 duke3d-go,	app,	ota_3,	0x800000,	0x100000,
-vfs,	data,	fat,	0x900000,	0x700000,
+scummvm,	app,	ota_4,	0x900000,	0x100000,
+vfs,	data,	fat,	0xA00000,	0x600000,
